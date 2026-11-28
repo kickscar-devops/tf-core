@@ -1,5 +1,5 @@
-resource "aws_security_group" "instance_01" {
-  name = "${local.namespace}-sg-instance-01-v2"
+resource "aws_security_group" "web" {
+  name = "${local.namespace}-sg-instance-web"
 
   egress {
     from_port   = 0
@@ -9,7 +9,7 @@ resource "aws_security_group" "instance_01" {
   }
 
   tags = {
-    Name = "${local.namespace}-sg-instance-01"
+    Name = "${local.namespace}-sg-instance-web"
   }
 
   lifecycle {
@@ -18,8 +18,8 @@ resource "aws_security_group" "instance_01" {
   }
 }
 
-resource "aws_security_group" "instance_02" {
-  name = "${local.namespace}-sg-instance-02"
+resource "aws_security_group" "was" {
+  name = "${local.namespace}-sg-instance-was"
 
   egress {
     from_port   = 0
@@ -29,11 +29,11 @@ resource "aws_security_group" "instance_02" {
   }
 
   tags = {
-    Name = "${local.namespace}-sg-instance-02"
+    Name = "${local.namespace}-sg-instance-was"
   }
 
   lifecycle {
     ignore_changes = [tags]
-    replace_triggered_by = [aws_security_group.instance_01]
+    replace_triggered_by = [aws_security_group.web]
   }
 }
