@@ -5,13 +5,13 @@ locals {
   namespace = "${local.org}-${local.project}"
 
   iamrole = {
-    name = "instance-web"
+    name = "ssm"
 
     assume_role_policy = jsonencode({
       Version = "2012-10-17"
       Statement = [{
         Effect = "Allow"
-        Action = "sts:AssumeRole"
+        Action = ["sts:AssumeRole"]
         Principal = {
           Service = ["ec2.amazonaws.com"]
         }

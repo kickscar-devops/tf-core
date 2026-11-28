@@ -40,7 +40,7 @@ resource "aws_security_group" "this" {
   }
 
   tags = {
-    name = "${local.namespace}-sg-${local.instance.name}"
+    Name = "${local.namespace}-sg-${local.instance.name}"
   }
 }
 
