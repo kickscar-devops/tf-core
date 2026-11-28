@@ -18,7 +18,7 @@ locals {
   }
   
   iamrole = {
-    name = "ssm"
+    name = "instance"
 
     assume_role_policy = jsonencode({
       Version = "2012-10-17"
