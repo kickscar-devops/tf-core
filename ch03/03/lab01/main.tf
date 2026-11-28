@@ -1,5 +1,5 @@
 resource "aws_security_group" "instance_01" {
-  name = "${local.namespace}-sg-instance-01"
+  name = "${local.namespace}-sg-instance-01-v2"
 
   egress {
     from_port   = 0
@@ -34,5 +34,6 @@ resource "aws_security_group" "instance_02" {
 
   lifecycle {
     ignore_changes = [tags]
+    replace_triggered_by = [aws_security_group.instance_01]
   }
 }
