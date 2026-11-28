@@ -1,22 +1,22 @@
 locals {
   org     = "tf-core"
-  project = "lab02"
+  project = "lab01"
 
   namespace = "${local.org}-${local.project}"
 
   instance = {
     name = "web"
 
-    ami = "ami-0c003e98ceffee43e"
-    instance_type = var.instance_type
+    ami                         = "ami-0c003e98ceffee43e"
+    instance_type               = var.instance_type
     associate_public_ip_address = true
 
     allow_access = {
-      port = var.service_port
+      port        = var.service_port
       cidr_blocks = var.cidr_blocks
     }
   }
-  
+
   iamrole = {
     name = "instance"
 

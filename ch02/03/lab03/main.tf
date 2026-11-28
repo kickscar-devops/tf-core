@@ -27,7 +27,7 @@ resource "aws_iam_instance_profile" "instance" {
   role = aws_iam_role.instance.name
 
   tags = {
-    Name = "${local.project}-iamprofile-ssm"
+    Name = "${local.project}-iamprofile-instance"
   }
 }
 

@@ -1,4 +1,4 @@
-output "instance_type" {
+output "env" {
   value = var.env
 }
 

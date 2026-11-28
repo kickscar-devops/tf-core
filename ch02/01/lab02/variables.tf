@@ -1,17 +1,17 @@
 variable "env" {
-  type = string
+  type    = string
   default = "dev"
 
   description = "Deploy Environment"
 }
 
 variable "port" {
-  type = number
-  default = 80 
+  type    = number
+  default = 80
 }
 
 variable "public_ip_address" {
-  type = bool
+  type    = bool
   default = false
 }
 

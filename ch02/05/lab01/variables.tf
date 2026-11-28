@@ -1,5 +1,5 @@
 variable "instance_type" {
-  type = string
+  type    = string
   default = "t3.small"
 
   validation {
@@ -9,13 +9,13 @@ variable "instance_type" {
 }
 
 variable "service_port" {
-  type = number
+  type    = number
   default = 80
 
   validation {
     condition     = 1 <= var.service_port && var.service_port <= 65535
     error_message = "service_port는 1~65535 범위여야 합니다."
-  }  
+  }
 }
 
 variable "cidr_blocks" {

@@ -9,8 +9,8 @@ resource "aws_iam_role" "this" {
 }
 
 resource "aws_iam_role_policy_attachment" "this" {
-    role = aws_iam_role.this.name
-    policy_arn =  local.iamrole.policy_arn
+  role       = aws_iam_role.this.name
+  policy_arn = local.iamrole.policy_arn
 }
 
 resource "aws_iam_instance_profile" "this" {
@@ -45,12 +45,12 @@ resource "aws_security_group" "this" {
 }
 
 resource "aws_instance" "this" {
-  ami = local.instance.ami
-  instance_type = local.instance.instance_type
+  ami                         = local.instance.ami
+  instance_type               = local.instance.instance_type
   associate_public_ip_address = local.instance.associate_public_ip_address
 
   vpc_security_group_ids = [aws_security_group.this.id]
-  iam_instance_profile = aws_iam_instance_profile.this.name
+  iam_instance_profile   = aws_iam_instance_profile.this.name
 
   depends_on = [aws_iam_role_policy_attachment.this]
 
