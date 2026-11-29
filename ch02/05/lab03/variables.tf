@@ -20,12 +20,12 @@ variable "db_instance_class" {
 
 variable "db_name" {
   type    = string
-  default = "petclinic"
+  default = "gallery"
 }
 
 variable "db_username" {
   type    = string
-  default = "petclinic"
+  default = "gallery"
 }
 
 variable "db_password" {
@@ -34,6 +34,6 @@ variable "db_password" {
 
   validation {
     condition     = length(var.db_password) >= 8
-    error_message = "db_password는 8자 이상이어야 합니다."
+    error_message = "db_password는 6자 이상이어야 합니다."
   }
 }

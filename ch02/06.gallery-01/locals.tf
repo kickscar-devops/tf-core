@@ -6,7 +6,7 @@ locals {
   vpc_id = data.aws_vpc.default.id
 
   instance = {
-    name = "web"
+    name = "app"
 
     ami                         = data.aws_ami.amazon_linux.id
     instance_type               = var.instance_type

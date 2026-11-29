@@ -6,12 +6,17 @@ locals {
   vpc_id = data.aws_vpc.default.id
 
   instance = {
-    name = "web"
+    name = "app"
 
     ami                         = data.aws_ami.amazon_linux.id
     instance_type               = var.instance_type
     associate_public_ip_address = true
     subnet_id                   = data.aws_subnets.default.ids[0]
+
+    user_data_base64 = base64encode(templatefile("templates/user_data.sh.tpl", {
+      profile     = "dev"
+      server_port = var.service_port
+    }))
 
     allow_access = {
       port        = var.service_port

@@ -8,7 +8,7 @@ resource "aws_db_subnet_group" "this" {
 }
 
 resource "aws_security_group" "this" {
-  name   = "${local.namespace}-sg-${local.db.name}"
+  name   = "${local.namespace}-sg-db-${local.db.name}"
   vpc_id = local.vpc_id
 
   ingress {

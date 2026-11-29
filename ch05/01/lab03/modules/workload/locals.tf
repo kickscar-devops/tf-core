@@ -1,6 +1,6 @@
 locals {
   namespace = var.namespace
-  
+
   vpc_id = var.vpc_id
 
   instance = {

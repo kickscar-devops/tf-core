@@ -7,6 +7,6 @@ output "instance" {
   }
 }
 
-output "web_endpoint" {
+output "app_endpoint" {
   value = "http://${aws_instance.app.public_ip}:${local.instance.allow_access.port}"
 }

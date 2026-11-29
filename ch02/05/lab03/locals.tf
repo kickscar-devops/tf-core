@@ -1,6 +1,6 @@
 locals {
   org       = "tf-core"
-  project   = "rds-ex"
+  project   = "lab03"
   namespace = "${local.org}-${local.project}"
 
   vpc_id = data.aws_vpc.default.id

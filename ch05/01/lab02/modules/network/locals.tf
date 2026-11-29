@@ -15,5 +15,5 @@ locals {
     cidr_block              = "192.168.56.0/24"
     availability_zone       = "ap-northeast-2a"
     map_public_ip_on_launch = true
-  }  
+  }
 }
