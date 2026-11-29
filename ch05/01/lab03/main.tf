@@ -5,7 +5,7 @@ module "workload" {
   vpc_id    = module.network.vpc.id
   subnet_id = module.network.subnet.id
 
-  iam_instance_profile = module.iam.iamprofile
+  iam_instance_profile = module.iam.iam_instance_profile
 }
 
 module "iam" {

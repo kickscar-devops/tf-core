@@ -7,7 +7,7 @@ resource "aws_db_subnet_group" "this" {
   }
 }
 
-resource "aws_security_group" "this" {
+resource "aws_security_group" "db_app" {
   name   = "${local.namespace}-sg-db-${local.db.name}"
   vpc_id = local.vpc_id
 
@@ -26,7 +26,7 @@ resource "aws_security_group" "this" {
   }
 
   tags = {
-    Name = "${local.namespace}-sg-${local.db.name}"
+    Name = "${local.namespace}-sg-db-${local.db.name}"
   }
 }
 
@@ -45,7 +45,7 @@ resource "aws_db_instance" "this" {
   port     = local.db.port
 
   db_subnet_group_name   = aws_db_subnet_group.this.name
-  vpc_security_group_ids = [aws_security_group.this.id]
+  vpc_security_group_ids = [aws_security_group.db_app.id]
   publicly_accessible    = local.db.publicly_accessible
 
   # 실습용: 삭제 시 최종 스냅샷을 생성하지 않고, 자동 백업을 사용하지 않는다

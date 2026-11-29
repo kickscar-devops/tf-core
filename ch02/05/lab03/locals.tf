@@ -8,14 +8,14 @@ locals {
   db = {
     name = "app"
 
-    engine            = var.db_engine
-    engine_version    = var.db_engine_version
-    instance_class    = var.db_instance_class
+    engine            = "mysql"
+    engine_version    = "8.4"
+    instance_class    = "db.t4g.micro"
     allocated_storage = 20
     storage_type      = "gp3"
 
-    db_name  = var.db_name
-    username = var.db_username
+    db_name  = "gallery"
+    username = "gallery"
     password = var.db_password
     port     = 3306
 

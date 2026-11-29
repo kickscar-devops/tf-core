@@ -22,8 +22,8 @@ resource "aws_iam_instance_profile" "this" {
   }
 }
 
-resource "aws_security_group" "this" {
-  name   = "${local.namespace}-sg-${local.instance.name}"
+resource "aws_security_group" "instance_app" {
+  name   = "${local.namespace}-sg-insatnce-${local.instance.name}"
   vpc_id = local.vpc_id
 
   ingress {
@@ -41,7 +41,7 @@ resource "aws_security_group" "this" {
   }
 
   tags = {
-    Name = "${local.namespace}-sg-${local.instance.name}"
+    Name = "${local.namespace}-sg-insatnce-${local.instance.name}"
   }
 }
 
@@ -51,7 +51,7 @@ resource "aws_instance" "this" {
   associate_public_ip_address = local.instance.associate_public_ip_address
   subnet_id                   = local.instance.subnet_id
 
-  vpc_security_group_ids = [aws_security_group.this.id]
+  vpc_security_group_ids = [aws_security_group.instance_app.id]
   iam_instance_profile   = aws_iam_instance_profile.this.name
 
   depends_on = [aws_iam_role_policy_attachment.this]
