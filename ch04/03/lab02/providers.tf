@@ -9,12 +9,12 @@ terraform {
   }
 
   backend "s3" {
-      bucket       = "tf-core-tfstate-bespin-6"
-      key          = "04.03/lab02/terraform.tfstate"
-      region       = "ap-northeast-2"
-      encrypt      = true
-      use_lockfile = true
-  }    
+    bucket       = "tf-core-tfstate-bespin-6"
+    key          = "04.03/lab02/terraform.tfstate"
+    region       = "ap-northeast-2"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
