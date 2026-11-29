@@ -22,4 +22,3 @@ variable "map_public_ip_on_launch" {
 variable "vpc_id" {
   type = string
 }
-

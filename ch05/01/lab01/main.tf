@@ -1,5 +1,5 @@
 module "vpc" {
-  source = "./module/vpc"
+  source = "./modules/vpc"
 
   namespace = local.namespace
 
@@ -10,7 +10,7 @@ module "vpc" {
 }
 
 module "subnet" {
-  source = "./module/subnet"
+  source = "./modules/subnet"
 
   namespace = local.namespace
 
