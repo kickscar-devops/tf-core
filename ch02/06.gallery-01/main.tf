@@ -23,7 +23,7 @@ resource "aws_iam_instance_profile" "this" {
 }
 
 resource "aws_security_group" "this" {
-  name   = "${local.namespace}-sg-${local.instance.name}-v1"
+  name   = "${local.namespace}-sg-${local.instance.name}"
   vpc_id = local.vpc_id
 
   ingress {
