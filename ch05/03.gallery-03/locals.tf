@@ -6,7 +6,11 @@ locals {
 
   infra = {
     asg = {
-      deploy_version = "1.2.0"
+      deploy_version = "1.0.0"
+    }
+
+    db = {
+      password = var.infra_db_password
     }
   }
 }

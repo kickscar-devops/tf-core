@@ -11,7 +11,7 @@ locals {
   }
 
   lb = {
-    name               = "main"
+    name               = "app"
     internal           = false
     load_balancer_type = "application"
     subnets            = var.lb_subnets
@@ -37,6 +37,28 @@ locals {
         timeout             = 5
         interval            = 30
       }
+    }
+  }
+
+  db = {
+    name = "app"
+
+    engine            = "mysql"
+    engine_version    = "8.4"
+    instance_class    = "db.t4g.micro"
+    allocated_storage = 20
+    storage_type      = "gp3"
+
+    db_name  = "gallery"
+    username = "gallery"
+    password = var.db_password
+    port     = 3306
+
+    subnet_ids          = var.db_subnet_ids
+    publicly_accessible = false
+
+    allow_access = {
+      cidr_blocks = var.db_allow_access_cidr_blocks
     }
   }
 }

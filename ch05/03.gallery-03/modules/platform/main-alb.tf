@@ -4,7 +4,7 @@ resource "aws_lb" "this" {
   load_balancer_type = local.lb.load_balancer_type
   internal           = local.lb.internal
   subnets            = local.lb.subnets
-  security_groups    = [aws_security_group.lb_main.id]
+  security_groups    = [aws_security_group.lb_app.id]
 
   tags = {
     Name = "${local.namespace}-lb-${local.lb.name}"
@@ -47,7 +47,7 @@ resource "aws_lb_target_group" "this" {
   }
 }
 
-resource "aws_security_group" "lb_main" {
+resource "aws_security_group" "lb_app" {
   name = "${local.namespace}-sg-lb-${local.lb.name}"
 
   vpc_id = local.vpc_id

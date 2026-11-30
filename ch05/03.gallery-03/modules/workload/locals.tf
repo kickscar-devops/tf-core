@@ -6,9 +6,9 @@ locals {
   asg = {
     name = "app"
 
-    min_size         = 2
-    max_size         = 4
-    desired_capacity = 2
+    min_size         = 1
+    max_size         = 2
+    desired_capacity = 1
 
     vpc_zone_identifier = var.asg_vpc_zone_identifier
     target_group_arns   = var.asg_target_group_arns
@@ -18,7 +18,7 @@ locals {
 
     instance_refresh = {
       strategy = "Rolling"
-      
+
       preferences = {
         min_healthy_percentage = 100
         max_healthy_percentage = 200
@@ -43,6 +43,11 @@ locals {
     user_data = base64encode(templatefile("${path.module}/templates/user_data.sh.tpl", {
       profile     = "dev"
       server_port = 8080
+      db_host     = var.lt_user_data_db_host
+      db_port     = var.lt_user_data_db_port
+      db_name     = var.lt_user_data_db_name
+      db_username = var.lt_user_data_db_username
+      db_password = var.lt_user_data_db_password
     }))
 
     allow_access = {

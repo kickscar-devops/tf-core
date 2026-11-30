@@ -129,3 +129,61 @@ resource "aws_route_table_association" "private_1" {
   subnet_id      = aws_subnet.private_1.id
   route_table_id = aws_route_table.private_1.id
 }
+
+#
+# private2
+#
+resource "aws_subnet" "private_2" {
+  vpc_id = aws_vpc.this.id
+
+  cidr_block              = local.private_subnet[2].cidr_block
+  availability_zone       = local.private_subnet[2].availability_zone
+  map_public_ip_on_launch = local.private_subnet[2].map_public_ip_on_launch
+
+  tags = {
+    Name = "${local.namespace}-subnet-${local.private_subnet[2].name}"
+  }
+}
+
+resource "aws_route_table" "private_2" {
+  vpc_id = aws_vpc.this.id
+
+  tags = {
+    Name = "${local.namespace}-rtb-${local.private_subnet[2].name}"
+  }
+}
+
+resource "aws_route_table_association" "private_2" {
+  subnet_id      = aws_subnet.private_2.id
+  route_table_id = aws_route_table.private_2.id
+}
+
+#
+# private3
+#
+resource "aws_subnet" "private_3" {
+  vpc_id = aws_vpc.this.id
+
+  cidr_block              = local.private_subnet[3].cidr_block
+  availability_zone       = local.private_subnet[3].availability_zone
+  map_public_ip_on_launch = local.private_subnet[3].map_public_ip_on_launch
+
+  tags = {
+    Name = "${local.namespace}-subnet-${local.private_subnet[3].name}"
+  }
+}
+
+resource "aws_route_table" "private_3" {
+  vpc_id = aws_vpc.this.id
+
+  tags = {
+    Name = "${local.namespace}-rtb-${local.private_subnet[3].name}"
+  }
+}
+
+resource "aws_route_table_association" "private_3" {
+  subnet_id      = aws_subnet.private_3.id
+  route_table_id = aws_route_table.private_3.id
+}
+
+

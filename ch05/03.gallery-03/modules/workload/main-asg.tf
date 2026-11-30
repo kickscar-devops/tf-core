@@ -21,7 +21,7 @@ resource "aws_autoscaling_group" "this" {
     preferences {
       min_healthy_percentage = local.asg.instance_refresh.preferences.min_healthy_percentage
       max_healthy_percentage = local.asg.instance_refresh.preferences.max_healthy_percentage
-      instance_warmup = local.asg.instance_refresh.preferences.instance_warmup
+      instance_warmup        = local.asg.instance_refresh.preferences.instance_warmup
     }
     triggers = ["tag"]
   }

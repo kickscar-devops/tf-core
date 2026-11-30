@@ -39,6 +39,18 @@ locals {
     cidr_block              = "10.0.102.0/24"
     availability_zone       = "ap-northeast-2b"
     map_public_ip_on_launch = false
+    }, {
+    name = "private-c"
+
+    cidr_block              = "10.0.103.0/24"
+    availability_zone       = "ap-northeast-2c"
+    map_public_ip_on_launch = false
+    }, {
+    name = "private-d"
+
+    cidr_block              = "10.0.104.0/24"
+    availability_zone       = "ap-northeast-2d"
+    map_public_ip_on_launch = false
   }]
 
 }

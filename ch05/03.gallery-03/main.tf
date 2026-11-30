@@ -8,7 +8,14 @@ module "workload" {
   asg_target_group_arns   = [module.platform.lb.target_group_arn]
   asg_deploy_version      = local.infra.asg.deploy_version
 
-  lt_iam_instance_profile_name       = module.platform.iam_instance_profile
+  lt_iam_instance_profile_name = module.platform.iam_instance_profile
+
+  lt_user_data_db_host     = module.platform.db.address
+  lt_user_data_db_port     = module.platform.db.port
+  lt_user_data_db_name     = module.platform.db.db_name
+  lt_user_data_db_username = module.platform.db.username
+  lt_user_data_db_password = local.infra.db.password
+
   lt_allow_access_security_group_ids = [module.platform.lb.security_group_id]
 }
 
@@ -18,6 +25,10 @@ module "platform" {
 
   vpc_id     = module.network.vpc.id
   lb_subnets = [module.network.subnet["public-a"].id, module.network.subnet["public-b"].id]
+
+  db_password                 = local.infra.db.password
+  db_subnet_ids               = [module.network.subnet["private-c"].id, module.network.subnet["private-d"].id]
+  db_allow_access_cidr_blocks = [module.network.subnet["private-a"].cidr_block, module.network.subnet["private-b"].cidr_block]
 }
 
 module "network" {

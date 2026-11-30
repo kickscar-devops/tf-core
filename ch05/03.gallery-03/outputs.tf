@@ -1,6 +1,6 @@
 output "module" {
   value = {
-    workload = module.workload
+    # workload = module.workload
     platform = module.platform
     network  = module.network
   }
