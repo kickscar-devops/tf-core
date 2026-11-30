@@ -18,8 +18,11 @@ locals {
 
     instance_refresh = {
       strategy = "Rolling"
+      
       preferences = {
         min_healthy_percentage = 100
+        max_healthy_percentage = 200
+        instance_warmup        = 60
       }
     }
 
