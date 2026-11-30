@@ -7,7 +7,7 @@ locals {
     name = "app"
 
     min_size         = 2
-    max_size         = 2
+    max_size         = 4
     desired_capacity = 2
 
     vpc_zone_identifier = var.asg_vpc_zone_identifier
@@ -19,7 +19,7 @@ locals {
     instance_refresh = {
       strategy = "Rolling"
       preferences = {
-        min_healthy_percentage = 50
+        min_healthy_percentage = 100
       }
     }
 

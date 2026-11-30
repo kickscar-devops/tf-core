@@ -6,7 +6,7 @@ locals {
 
   infra = {
     asg = {
-      deploy_version = "1.1.0"
+      deploy_version = "1.2.0"
     }
   }
 }
