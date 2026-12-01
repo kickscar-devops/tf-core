@@ -3,13 +3,6 @@ locals {
 
   vpc_id = var.vpc_id
 
-  iamrole = {
-    name = "instance"
-
-    assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
-    policy_arn         = data.aws_iam_policy.ssm_instance_core.arn
-  }
-
   lb = {
     name               = "app"
     internal           = false
@@ -59,6 +52,21 @@ locals {
 
     allow_access = {
       cidr_blocks = var.db_allow_access_cidr_blocks
+    }
+  }
+
+  s3bucket = {
+    name = "gallery"
+
+    bucket = "${local.namespace}-bespin-6"
+
+    force_destroy = true
+
+    public_access_block = {
+      block_public_acls       = false
+      block_public_policy     = false
+      ignore_public_acls      = false
+      restrict_public_buckets = false
     }
   }
 }

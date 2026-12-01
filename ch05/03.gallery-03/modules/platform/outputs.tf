@@ -1,7 +1,3 @@
-output "iam_instance_profile" {
-  value = aws_iam_instance_profile.this.name
-}
-
 output "lb" {
   value = {
     dns_name = aws_lb.this.dns_name
@@ -23,5 +19,12 @@ output "db" {
     port     = aws_db_instance.this.port
     db_name  = aws_db_instance.this.db_name
     username = aws_db_instance.this.username
+  }
+}
+
+output "s3bucket" {
+  value = {
+    bucket     = aws_s3_bucket.this.bucket
+    policy_arn = aws_iam_policy.this.arn
   }
 }

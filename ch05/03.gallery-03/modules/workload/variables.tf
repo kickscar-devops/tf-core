@@ -18,9 +18,7 @@ variable "asg_deploy_version" {
   type = string
 }
 
-variable "lt_iam_instance_profile_name" {
-  type = string
-}
+
 
 variable "lt_allow_access_security_group_ids" {
   type = list(string)
@@ -44,4 +42,12 @@ variable "lt_user_data_db_username" {
 
 variable "lt_user_data_db_password" {
   type = string
+}
+
+variable "lt_user_data_s3_bucket" {
+  type = string
+}
+
+variable "iamrole_policy_arns" {
+  type = list(string)
 }

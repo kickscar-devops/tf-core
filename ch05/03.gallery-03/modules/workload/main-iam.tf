@@ -9,8 +9,10 @@ resource "aws_iam_role" "this" {
 }
 
 resource "aws_iam_role_policy_attachment" "this" {
+  count = length(local.iamrole.policy_arns)
+
   role       = aws_iam_role.this.name
-  policy_arn = local.iamrole.policy_arn
+  policy_arn = local.iamrole.policy_arns[count.index]
 }
 
 resource "aws_iam_instance_profile" "this" {

@@ -3,12 +3,20 @@ locals {
 
   vpc_id = var.vpc_id
 
+  iamrole = {
+    name = "instance"
+
+    assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
+    policy_arn         = data.aws_iam_policy.ssm_instance_core.arn
+    policy_arns        = concat([data.aws_iam_policy.ssm_instance_core.arn], var.iamrole_policy_arns)
+  }
+
   asg = {
     name = "app"
 
-    min_size         = 1
-    max_size         = 2
-    desired_capacity = 1
+    min_size         = 2
+    max_size         = 4
+    desired_capacity = 2
 
     vpc_zone_identifier = var.asg_vpc_zone_identifier
     target_group_arns   = var.asg_target_group_arns
@@ -36,10 +44,6 @@ locals {
     image_id      = data.aws_ami.amazon_linux.id
     instance_type = "t3.small"
 
-    iam_instance_profile = {
-      name = var.lt_iam_instance_profile_name
-    }
-
     user_data = base64encode(templatefile("${path.module}/templates/user_data.sh.tpl", {
       profile     = "dev"
       server_port = 8080
@@ -48,6 +52,7 @@ locals {
       db_name     = var.lt_user_data_db_name
       db_username = var.lt_user_data_db_username
       db_password = var.lt_user_data_db_password
+      s3_bucket   = var.lt_user_data_s3_bucket
     }))
 
     allow_access = {

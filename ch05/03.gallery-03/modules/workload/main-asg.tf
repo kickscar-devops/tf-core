@@ -42,7 +42,7 @@ resource "aws_launch_template" "this" {
   update_default_version = true
 
   iam_instance_profile {
-    name = local.lt.iam_instance_profile.name
+    name = aws_iam_instance_profile.this.name
   }
 
   user_data = local.lt.user_data

@@ -40,7 +40,7 @@ User=ec2-user
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 WorkingDirectory=/opt/gallery
-ExecStart=/usr/bin/java -jar /opt/gallery/gallery.jar --spring.profiles.active=${profile} --server.port=${server_port} --spring.datasource.url=jdbc:mariadb://${db_host}:${db_port}/${db_name} --spring.datasource.username=${db_username} --spring.datasource.password=${db_password}
+ExecStart=/usr/bin/java -jar /opt/gallery/gallery.jar --spring.profiles.active=${profile} --server.port=${server_port} --spring.datasource.url=jdbc:mariadb://${db_host}:${db_port}/${db_name} --spring.datasource.username=${db_username} --spring.datasource.password=${db_password} --app.storage.type=s3 --app.storage.s3.bucket=${s3_bucket} 
 Restart=always
 RestartSec=5
 SuccessExitStatus=143

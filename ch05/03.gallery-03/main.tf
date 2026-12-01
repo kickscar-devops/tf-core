@@ -8,15 +8,17 @@ module "workload" {
   asg_target_group_arns   = [module.platform.lb.target_group_arn]
   asg_deploy_version      = local.infra.asg.deploy_version
 
-  lt_iam_instance_profile_name = module.platform.iam_instance_profile
-
   lt_user_data_db_host     = module.platform.db.address
   lt_user_data_db_port     = module.platform.db.port
   lt_user_data_db_name     = module.platform.db.db_name
   lt_user_data_db_username = module.platform.db.username
   lt_user_data_db_password = local.infra.db.password
 
+  lt_user_data_s3_bucket = module.platform.s3bucket.bucket
+
   lt_allow_access_security_group_ids = [module.platform.lb.security_group_id]
+
+  iamrole_policy_arns = [module.platform.s3bucket.policy_arn]
 }
 
 module "platform" {

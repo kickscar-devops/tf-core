@@ -1,4 +1,8 @@
-output "instance" {
+output "iam_instance_profile" {
+  value = aws_iam_instance_profile.this.name
+}
+
+output "asg" {
   value = {
     (local.asg.name) = {
       id             = aws_autoscaling_group.this.id
