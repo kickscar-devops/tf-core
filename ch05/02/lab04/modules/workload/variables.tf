@@ -10,10 +10,6 @@ variable "instance_subnet_id" {
   type = string
 }
 
-variable "instance_iam_instance_profile" {
-  type = string
-}
-
 variable "lb_target_group_arn" {
   type = string
 }

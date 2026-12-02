@@ -28,7 +28,7 @@ resource "aws_instance" "this" {
   subnet_id                   = local.instance.subnet_id
 
   vpc_security_group_ids = [aws_security_group.this.id]
-  iam_instance_profile   = local.instance.iam_instance_profile
+  iam_instance_profile   = aws_iam_instance_profile.this.name
 
   tags = {
     Name = "${local.namespace}-instance-${local.instance.name}"

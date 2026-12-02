@@ -1,11 +1,11 @@
 output "sg" {
   value = {
-    (aws_security_group.web.name) = {
-      id = aws_security_group.web.id
+    (aws_security_group.this.name) = {
+      id = aws_security_group.this.id
     }
 
-    (aws_security_group.was.name) = {
-      id = aws_security_group.was.id
+    (aws_security_group.that.name) = {
+      id = aws_security_group.that.id
     }
   }
 }

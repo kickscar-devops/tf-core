@@ -6,7 +6,6 @@ module "workload" {
 
   instance_subnet_id                       = module.network.subnet["private-a"].id
   instance_allow_access_security_group_ids = [module.platform.lb.security_group_id]
-  instance_iam_instance_profile            = module.platform.iam_instance_profile
 
   lb_target_group_arn = module.platform.lb.target_group_arn
 }

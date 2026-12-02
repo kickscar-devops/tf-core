@@ -1,5 +1,5 @@
-resource "aws_security_group" "web" {
-  name = "${local.namespace}-sg-instance-web"
+resource "aws_security_group" "this" {
+  name = "${local.namespace}-sg-this"
 
   egress {
     from_port   = 0
@@ -9,17 +9,16 @@ resource "aws_security_group" "web" {
   }
 
   tags = {
-    Name = "${local.namespace}-sg-instance-web"
+    Name = "${local.namespace}-sg-this"
   }
 
-  # lifecycle {
-  #   create_before_destroy = true
-  #   prevent_destroy = true
-  # }
+  lifecycle {
+    prevent_destroy = true
+  }
 }
 
-resource "aws_security_group" "was" {
-  name = "${local.namespace}-sg-instance-was"
+resource "aws_security_group" "that" {
+  name = "${local.namespace}-sg-that"
 
   egress {
     from_port   = 0
@@ -29,7 +28,7 @@ resource "aws_security_group" "was" {
   }
 
   tags = {
-    Name = "${local.namespace}-sg-instance-was"
+    Name = "${local.namespace}-sg-that"
   }
 
   # lifecycle {

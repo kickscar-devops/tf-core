@@ -3,6 +3,13 @@ locals {
 
   vpc_id = var.vpc_id
 
+  iamrole = {
+    name = "instance"
+
+    assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
+    policy_arn         = data.aws_iam_policy.ssm_instance_core.arn
+  }
+  
   instance = {
     name = "web"
 
@@ -15,8 +22,6 @@ locals {
       port               = 80
       security_group_ids = var.instance_allow_access_security_group_ids
     }
-
-    iam_instance_profile = var.instance_iam_instance_profile
   }
 
   lb = {
