@@ -4,6 +4,6 @@ variable "infra_db_password" {
 
   validation {
     condition     = length(var.infra_db_password) >= 8
-    error_message = "infra_db_password는 8자 이상이어야 합니다."
+    error_message = "db_password는 8자 이상이어야 합니다."
   }
 }

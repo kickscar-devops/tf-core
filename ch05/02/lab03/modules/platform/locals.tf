@@ -11,7 +11,8 @@ locals {
   }
 
   lb = {
-    name               = "main"
+    name = "app"
+
     internal           = false
     load_balancer_type = "application"
     subnets            = var.lb_subnets

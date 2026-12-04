@@ -18,8 +18,6 @@ variable "asg_deploy_version" {
   type = string
 }
 
-
-
 variable "lt_allow_access_security_group_ids" {
   type = list(string)
 }

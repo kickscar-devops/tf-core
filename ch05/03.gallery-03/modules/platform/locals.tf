@@ -24,9 +24,9 @@ locals {
         enabled             = true
         port                = 8080
         protocol            = "HTTP"
-        path                = "/"
-        healthy_threshold   = 3
-        unhealthy_threshold = 3
+        path                = "/actuator/health/liveness"
+        healthy_threshold   = 2
+        unhealthy_threshold = 5
         timeout             = 5
         interval            = 30
       }
@@ -36,8 +36,8 @@ locals {
   db = {
     name = "app"
 
-    engine            = "mysql"
-    engine_version    = "8.4"
+    engine            = "mariadb"
+    engine_version    = "11.4"
     instance_class    = "db.t4g.micro"
     allocated_storage = 20
     storage_type      = "gp3"

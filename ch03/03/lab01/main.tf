@@ -13,7 +13,7 @@ resource "aws_security_group" "this" {
   }
 
   lifecycle {
-    prevent_destroy = true
+    # prevent_destroy = true
   }
 }
 
@@ -31,8 +31,9 @@ resource "aws_security_group" "that" {
     Name = "${local.namespace}-sg-that"
   }
 
-  # lifecycle {
-  #   ignore_changes = [tags]
-  #   replace_triggered_by = [aws_security_group.web]
-  # }
+  lifecycle {
+    ignore_changes        = [tags]
+    create_before_destroy = true
+    replace_triggered_by  = [aws_security_group.web]
+  }
 }

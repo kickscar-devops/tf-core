@@ -5,12 +5,11 @@ locals {
   namespace = "${local.org}-${local.project}"
 
   infra = {
-    asg = {
-      deploy_version = "1.1.0"
-    }
-
     db = {
       password = var.infra_db_password
+    }
+    asg = {
+      deploy_version = "1.0.0"
     }
   }
 }

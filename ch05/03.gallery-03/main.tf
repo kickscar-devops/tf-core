@@ -28,9 +28,9 @@ module "platform" {
   vpc_id     = module.network.vpc.id
   lb_subnets = [module.network.subnet["public-a"].id, module.network.subnet["public-b"].id]
 
-  db_password                 = local.infra.db.password
   db_subnet_ids               = [module.network.subnet["private-c"].id, module.network.subnet["private-d"].id]
   db_allow_access_cidr_blocks = [module.network.subnet["private-a"].cidr_block, module.network.subnet["private-b"].cidr_block]
+  db_password                 = local.infra.db.password
 }
 
 module "network" {
