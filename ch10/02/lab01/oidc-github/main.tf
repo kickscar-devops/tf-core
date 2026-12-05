@@ -24,10 +24,10 @@ resource "aws_iam_role" "this" {
 
       Condition = {
         StringEquals = {
-          "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
+          "token.actions.githubusercontent.com:aud" = local.iamrole.assume_role_policy.Statement.Condition.aud
         }
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = local.github_subs
+          "token.actions.githubusercontent.com:sub" = local.iamrole.assume_role_policy.Statement.Condition.sub
         }
       }
     }]
