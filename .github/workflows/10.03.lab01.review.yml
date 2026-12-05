@@ -44,9 +44,17 @@ jobs:
 
       - name: Setup TFLint
         uses: terraform-linters/setup-tflint@v4
+      
+      - name: Cache TFLint plugins
+        uses: actions/cache@v4
+        with:
+          path: ~/.tflint.d/plugins
+          key: tflint-${{ runner.os }}-${{ hashFiles('**/.tflint.hcl') }}
 
       - name: Run TFLint
-        working-directory: ${{ env.WORKING_DIR }}  
+        working-directory: ${{ env.WORKING_DIR }} 
+        env:
+          GITHUB_TOKEN: ${{ github.token }}         
         run: tflint --init && tflint --recursive
 
       - name: Security Scan
@@ -54,6 +62,7 @@ jobs:
         with:
           working_directory: ${{ env.WORKING_DIR }}
           soft_fail: true
+          github_token: ${{ github.token }}
 
   plan:
     needs: quality-gate
