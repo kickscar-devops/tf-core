@@ -8,6 +8,7 @@ on:
 
 env:
   TF_VERSION: "1.17.2"
+  AWS_REGION: "ap-northeast-2"
   WORKING_DIR: "ch10/01/lab01"
 
 jobs:
@@ -22,10 +23,16 @@ jobs:
         with:
           terraform_version: ${{ env.TF_VERSION }}
 
+      - name: Configure AWS Credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_IAMROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
       - name: Terraform Init
         working-directory: ${{ env.WORKING_DIR }}
         run: terraform init -input=false
 
       - name: Terraform Plan
         working-directory: ${{ env.WORKING_DIR }}
-        run: terraform plan -input=false
+        run: terraform plan -input=false -no-color
