@@ -10,5 +10,6 @@ resource "aws_security_group" "this" {
 }
 
 resource "aws_instance" "this" {
-  instance_type = "t3.large"
+  ami           = local.instance.ami
+  instance_type = local.instance.instance_type
 }
