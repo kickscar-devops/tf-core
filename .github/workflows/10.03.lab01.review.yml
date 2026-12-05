@@ -62,6 +62,7 @@ jobs:
         with:
           working_directory: ${{ env.WORKING_DIR }}
           soft_fail: true
+          github_token: ${{ github.token }}
 
   plan:
     needs: quality-gate
