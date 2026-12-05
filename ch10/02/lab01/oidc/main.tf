@@ -27,7 +27,7 @@ resource "aws_iam_role" "this" {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         }
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:${local.github_repo}:*"
+          "token.actions.githubusercontent.com:sub" = local.github_subs
         }
       }
     }]

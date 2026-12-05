@@ -62,7 +62,7 @@ locals {
     secret = {
       # 실습용: destroy 즉시 삭제한다. 기본값(30일)이면 같은 이름으로 다시 생성할 수 없다
       recovery_window_in_days = 0
-    }    
+    }
   }
 
   s3bucket = {

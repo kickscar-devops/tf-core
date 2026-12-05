@@ -3,7 +3,13 @@ locals {
   project   = "oidc-github"
   namespace = "${local.org}-${local.project}"
 
-  github_repo = "kickscar-devops/*"
+  github_owner    = "kickscar-devops"
+  github_owner_id = "266478071"
+
+  github_subs = [
+    "repo:${local.github_owner}/*:*",                         # 이름 형식 (2026-07-15 이전 저장소)
+    "repo:${local.github_owner}@${local.github_owner_id}/*:*" # 불변 형식 (이후 저장소)
+  ]
 
   iamrole = {
     name       = "github-workflow"
