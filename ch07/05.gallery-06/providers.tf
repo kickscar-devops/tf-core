@@ -10,7 +10,6 @@ terraform {
 
   backend "s3" {
     bucket       = "tf-core-tfstate-bespin-6"
-    key          = "gallery/terraform.tfstate"
     region       = "ap-northeast-2"
     encrypt      = true
     use_lockfile = true

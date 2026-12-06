@@ -7,6 +7,7 @@ on:
 
 permissions:
   id-token: write
+  contents: read  
 
 concurrency:
   group: tf-core-10.03.lab01-deploy

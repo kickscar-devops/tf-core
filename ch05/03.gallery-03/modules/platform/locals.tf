@@ -56,9 +56,9 @@ locals {
   }
 
   s3bucket = {
-    name = "gallery"
+    name = "app"
 
-    bucket = "${local.namespace}-bespin-6"
+    bucket = "${local.namespace}-app-bespin-6"
 
     force_destroy = true
 

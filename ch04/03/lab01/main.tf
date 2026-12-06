@@ -4,6 +4,10 @@ resource "aws_s3_bucket" "this" {
   tags = {
     Name = "${local.namespace}-s3bucket-${local.s3bucket.name}"
   }
+
+  lifecycle {
+    prevent_destroy = true
+  }  
 }
 
 resource "aws_s3_bucket_versioning" "this" {
