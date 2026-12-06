@@ -3,7 +3,7 @@ name: 10.03.lab01 review
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize]
+    types: [opened, synchronize, reopened]
     paths: ["ch10/03/lab01/infra/*.tf"]
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
         
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4
@@ -54,11 +54,13 @@ jobs:
           tflint --recursive --config "$(pwd)/.tflint.hcl"
 
       - name: Security Scan
-        uses: aquasecurity/tfsec-action@v1.0.3
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
-          working_directory: ${{ env.WORKING_DIR }}
-          soft_fail: true
-          github_token: ${{ github.token }}
+          scan-type: config
+          scan-ref: ${{ env.WORKING_DIR }}
+          version: v0.77.0
+          severity: MEDIUM,HIGH,CRITICAL
+          exit-code: "0"
 
   plan:
     needs: quality-gate
@@ -91,21 +93,24 @@ jobs:
 
       - name: Post Plan to PR
         uses: actions/github-script@v9
+        env:
+          PLAN: ${{ steps.plan.outputs.stdout }}
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const output = `#### Terraform Plan
+            const title = `#### Terraform Plan (${process.env.WORKING_DIR})`;
+            const output = `${title}
             \`\`\`
-            ${{ steps.plan.outputs.stdout }}
+            ${process.env.PLAN}
             \`\`\`
-            *Triggered by @${{ github.actor }}*`;
+            *Triggered by @${context.actor}*`;
             const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
             });
             const botComment = comments.find(c =>
-              c.user.type === 'Bot' && c.body.includes('Terraform Plan')
+              c.user.type === 'Bot' && c.body.startsWith(title)
             );
 
             if (botComment) {

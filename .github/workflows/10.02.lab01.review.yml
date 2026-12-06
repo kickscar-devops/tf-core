@@ -3,7 +3,7 @@ name: 10.02.lab01 review
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize]
+    types: [opened, synchronize, reopened]
     paths: ["ch10/02/lab01/infra/*.tf"]
 
 permissions:
@@ -51,19 +51,19 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const title = `#### Terraform Plan`;
+            const title = `#### Terraform Plan (${process.env.WORKING_DIR})`;
             const output = `${title}
             \`\`\`
             ${process.env.PLAN}
             \`\`\`
-            *Triggered by @${{ github.actor }}*`;
+            *Triggered by @${context.actor}*`;
             const { data: comments } = await github.rest.issues.listComments({
               owner: context.repo.owner,
               repo: context.repo.repo,
               issue_number: context.issue.number,
             });
             const botComment = comments.find(c =>
-              c.user.type === 'Bot' && c.body.includes('Terraform Plan')
+              c.user.type === 'Bot' && c.body.startsWith(title)
             );
 
             if (botComment) {
