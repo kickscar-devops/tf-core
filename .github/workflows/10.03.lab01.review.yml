@@ -98,7 +98,7 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
-            const title = `#### Terraform Plan`;
+            const title = `#### Terraform Plan (${process.env.WORKING_DIR})`;
             const output = `${title}
             \`\`\`
             ${process.env.PLAN}
